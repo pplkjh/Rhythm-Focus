@@ -1,0 +1,1006 @@
+/* Rhythm Focus Game - Main Styles */
+/* 리듬 포커스 게임 - 메인 스타일 */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700;900&family=Russo+One&display=swap');
+
+:root {
+  /* 메인 색상 */
+  --primary: #ff00ff;
+  --secondary: #00ffff;
+  --accent: #ffff00;
+  --danger: #ff0040;
+  --success: #00ff88;
+  --warning: #ff8800;
+  
+  /* 배경 색상 */
+  --bg-dark: #0a0a0f;
+  --bg-darker: #050508;
+  --bg-card: rgba(20, 20, 30, 0.9);
+  
+  /* 텍스트 */
+  --text-primary: #ffffff;
+  --text-secondary: #aaaacc;
+  --text-muted: #666688;
+  
+  /* 효과 */
+  --glow-primary: 0 0 20px var(--primary), 0 0 40px var(--primary);
+  --glow-secondary: 0 0 20px var(--secondary), 0 0 40px var(--secondary);
+  --glow-success: 0 0 20px var(--success), 0 0 40px var(--success);
+  --glow-danger: 0 0 20px var(--danger), 0 0 40px var(--danger);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Orbitron', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  overflow: hidden;
+  cursor: default;
+}
+
+/* 게임 컨테이너 */
+.game-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 50%, #0f0a1a 100%);
+  transition: all 0.3s ease;
+}
+
+/* 배경 그리드 효과 */
+.game-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(255, 0, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+}
+
+/* ===== 타이밍 가이드 바 ===== */
+.timing-guide-container {
+  width: 80%;
+  max-width: 600px;
+  height: 60px;
+  position: relative;
+  margin-bottom: 40px;
+  z-index: 10;
+}
+
+.timing-guide-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    var(--danger) 0%, 
+    var(--warning) 20%, 
+    var(--success) 45%, 
+    var(--success) 55%, 
+    var(--warning) 80%, 
+    var(--danger) 100%
+  );
+  border-radius: 30px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+}
+
+.timing-guide-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, 
+    rgba(255, 255, 255, 0.2) 0%, 
+    transparent 50%, 
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  border-radius: 30px;
+}
+
+/* 가운데 정박 마커 */
+.center-marker {
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  bottom: -10px;
+  width: 4px;
+  background: var(--text-primary);
+  transform: translateX(-50%);
+  box-shadow: var(--glow-primary);
+  z-index: 5;
+}
+
+.center-marker::before,
+.center-marker::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+}
+
+.center-marker::before {
+  top: 0;
+  border-top: 12px solid var(--primary);
+}
+
+.center-marker::after {
+  bottom: 0;
+  border-bottom: 12px solid var(--primary);
+}
+
+/* 이동하는 인디케이터 */
+.timing-indicator {
+  position: absolute;
+  top: 50%;
+  width: 20px;
+  height: 50px;
+  background: var(--text-primary);
+  border-radius: 10px;
+  transform: translate(-50%, -50%);
+  box-shadow: var(--glow-secondary);
+  transition: left 0.016s linear;
+  z-index: 3;
+}
+
+.timing-indicator.hit {
+  animation: indicatorHit 0.2s ease-out;
+}
+
+@keyframes indicatorHit {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.5); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* 라벨 */
+.timing-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-family: 'Press Start 2P', monospace;
+}
+
+/* ===== 메인 버튼 ===== */
+.beat-button-container {
+  position: relative;
+  margin: 40px 0;
+}
+
+.beat-button {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--primary), #aa00aa);
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.1s ease;
+  box-shadow: 
+    0 10px 40px rgba(255, 0, 255, 0.4),
+    inset 0 -10px 30px rgba(0, 0, 0, 0.3),
+    inset 0 10px 30px rgba(255, 255, 255, 0.2);
+}
+
+.beat-button:hover {
+  transform: scale(1.05);
+}
+
+.beat-button:active,
+.beat-button.pressed {
+  transform: scale(0.95);
+  box-shadow: 
+    0 5px 20px rgba(255, 0, 255, 0.6),
+    inset 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+.beat-button-inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ff66ff, var(--primary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: white;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+/* 버튼 펄스 효과 */
+.beat-button.pulse {
+  animation: buttonPulse 0.5s ease-out;
+}
+
+@keyframes buttonPulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 0, 255, 0.7); }
+  100% { box-shadow: 0 0 0 40px rgba(255, 0, 255, 0); }
+}
+
+/* ===== 판정 표시 ===== */
+.judgment-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 48px;
+  text-shadow: var(--glow-primary);
+  animation: judgmentPop 0.5s ease-out forwards;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.judgment-display.perfect {
+  color: var(--success);
+  text-shadow: var(--glow-success);
+}
+
+.judgment-display.good {
+  color: var(--secondary);
+  text-shadow: var(--glow-secondary);
+}
+
+.judgment-display.ok {
+  color: var(--warning);
+}
+
+.judgment-display.miss,
+.judgment-display.too-fast,
+.judgment-display.too-slow {
+  color: var(--danger);
+  text-shadow: var(--glow-danger);
+}
+
+@keyframes judgmentPop {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+  20% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+  100% { transform: translate(-50%, -70%) scale(1); opacity: 0; }
+}
+
+/* ===== UI 패널 ===== */
+.ui-panel {
+  position: absolute;
+  padding: 20px 30px;
+  background: var(--bg-card);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 0, 255, 0.3);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+/* 점수 패널 */
+.score-panel {
+  top: 20px;
+  left: 20px;
+}
+
+.score-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--accent);
+  text-shadow: 0 0 20px var(--accent);
+}
+
+.score-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* 레벨 패널 */
+.level-panel {
+  top: 20px;
+  right: 20px;
+}
+
+.level-value {
+  font-family: 'Russo One', sans-serif;
+  font-size: 48px;
+  color: var(--primary);
+  text-shadow: var(--glow-primary);
+}
+
+/* 체력 바 */
+.health-bar-container {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  max-width: 500px;
+}
+
+.health-bar-bg {
+  width: 100%;
+  height: 30px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 15px;
+  overflow: hidden;
+  border: 2px solid var(--text-muted);
+}
+
+.health-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--danger), var(--success));
+  border-radius: 13px;
+  transition: width 0.3s ease;
+  position: relative;
+}
+
+.health-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent);
+  border-radius: 13px 13px 0 0;
+}
+
+.health-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: white;
+  text-shadow: 0 0 5px black;
+  z-index: 5;
+}
+
+/* ===== 콤보 표시 ===== */
+.combo-display {
+  position: absolute;
+  top: 120px;
+  left: 20px;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.combo-value {
+  font-size: 60px;
+  font-weight: 900;
+  color: var(--secondary);
+  text-shadow: var(--glow-secondary);
+}
+
+.combo-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  letter-spacing: 3px;
+}
+
+/* ===== 방해 효과 ===== */
+
+/* 화면 흔들림 */
+.shake {
+  animation: screenShake 0.1s infinite;
+}
+
+@keyframes screenShake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-5px, 5px); }
+  50% { transform: translate(5px, -5px); }
+  75% { transform: translate(-5px, -5px); }
+}
+
+/* 강한 흔들림 */
+.shake-strong {
+  animation: screenShakeStrong 0.08s infinite;
+}
+
+@keyframes screenShakeStrong {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-10px, 10px) rotate(-2deg); }
+  50% { transform: translate(10px, -10px) rotate(2deg); }
+  75% { transform: translate(-10px, -10px) rotate(-1deg); }
+}
+
+/* 화면 회전 */
+.rotate {
+  animation: screenRotate 3s ease-in-out infinite;
+}
+
+@keyframes screenRotate {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* 강한 회전 */
+.rotate-strong {
+  animation: screenRotateStrong 2s ease-in-out infinite;
+}
+
+@keyframes screenRotateStrong {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+}
+
+/* 극한 회전 */
+.rotate-extreme {
+  animation: screenRotateExtreme 1s linear infinite;
+}
+
+@keyframes screenRotateExtreme {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 블러 효과 */
+.blur {
+  filter: blur(3px);
+}
+
+.blur-strong {
+  filter: blur(6px);
+}
+
+/* 색상 반전 */
+.invert {
+  filter: invert(1);
+}
+
+/* 확대/축소 */
+.zoom {
+  animation: screenZoom 2s ease-in-out infinite;
+}
+
+@keyframes screenZoom {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* 글리치 효과 */
+.glitch {
+  animation: glitchEffect 0.3s infinite;
+}
+
+@keyframes glitchEffect {
+  0% { transform: translate(0); filter: hue-rotate(0deg); }
+  20% { transform: translate(-5px, 5px); filter: hue-rotate(90deg); }
+  40% { transform: translate(5px, -5px); filter: hue-rotate(180deg); }
+  60% { transform: translate(-5px, -5px); filter: hue-rotate(270deg); }
+  80% { transform: translate(5px, 5px); filter: hue-rotate(360deg); }
+  100% { transform: translate(0); filter: hue-rotate(0deg); }
+}
+
+/* 화면 분할 */
+.split-screen {
+  animation: splitScreen 0.5s infinite;
+}
+
+@keyframes splitScreen {
+  0%, 100% { clip-path: inset(0); }
+  50% { clip-path: inset(0 0 50% 0); }
+}
+
+/* 컬러 플래시 */
+.color-flash {
+  animation: colorFlash 0.2s infinite;
+}
+
+@keyframes colorFlash {
+  0% { background-color: transparent; }
+  50% { background-color: rgba(255, 0, 0, 0.3); }
+  100% { background-color: transparent; }
+}
+
+/* ===== 보너스 기믹 오버레이 ===== */
+.gimmick-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.gimmick-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 32px;
+  color: var(--accent);
+  text-shadow: 0 0 30px var(--accent);
+  margin-bottom: 20px;
+  text-align: center;
+  animation: gimmickPulse 0.5s ease-in-out infinite;
+}
+
+@keyframes gimmickPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.gimmick-description {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+}
+
+.gimmick-timer {
+  width: 200px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.gimmick-timer-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.1s linear;
+}
+
+/* ===== 점프 스케어 ===== */
+.jumpscare-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: jumpscareFlash 0.1s ease;
+}
+
+@keyframes jumpscareFlash {
+  0%, 100% { background: black; }
+  50% { background: white; }
+}
+
+.jumpscare-image {
+  max-width: 100%;
+  max-height: 100%;
+  animation: jumpscareShake 0.1s infinite;
+}
+
+@keyframes jumpscareShake {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-20px, 20px) scale(1.1); }
+  50% { transform: translate(20px, -20px) scale(0.9); }
+  75% { transform: translate(-20px, -20px) scale(1.1); }
+}
+
+/* ===== 가짜 시스템 화면 ===== */
+.fake-system-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 블루스크린 */
+.bluescreen {
+  background: #0078d4;
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.bluescreen h1 {
+  font-size: 120px;
+  margin-bottom: 40px;
+}
+
+.bluescreen p {
+  font-size: 24px;
+  margin: 10px 0;
+  max-width: 800px;
+  text-align: center;
+}
+
+/* 윈도우 업데이트 */
+.windows-update {
+  background: #0078d4;
+  color: white;
+}
+
+.update-circle {
+  width: 100px;
+  height: 100px;
+  border: 8px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 40px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.update-text {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.update-percent {
+  font-size: 48px;
+  font-weight: bold;
+}
+
+/* ===== 일시정지 메뉴 ===== */
+.pause-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+}
+
+.pause-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 48px;
+  color: var(--primary);
+  text-shadow: var(--glow-primary);
+  margin-bottom: 60px;
+}
+
+.pause-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pause-button {
+  padding: 20px 60px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--text-primary);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pause-button:hover {
+  background: var(--primary);
+  box-shadow: var(--glow-primary);
+}
+
+/* ===== 게임 오버 화면 ===== */
+.gameover-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(50, 0, 0, 0.95));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 4000;
+  animation: gameoverFade 1s ease;
+}
+
+@keyframes gameoverFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.gameover-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 64px;
+  color: var(--danger);
+  text-shadow: var(--glow-danger);
+  margin-bottom: 40px;
+  animation: gameoverPulse 1s ease-in-out infinite;
+}
+
+@keyframes gameoverPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.gameover-stats {
+  display: flex;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 48px;
+  color: var(--accent);
+  text-shadow: 0 0 20px var(--accent);
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+/* ===== 메인 메뉴 ===== */
+.main-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 50%, #0f0a1a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.main-menu::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="%23ff00ff" opacity="0.1"/></svg>');
+  background-size: 30px 30px;
+  animation: bgMove 20s linear infinite;
+}
+
+@keyframes bgMove {
+  from { background-position: 0 0; }
+  to { background-position: 100px 100px; }
+}
+
+.game-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 64px;
+  color: var(--primary);
+  text-shadow: 
+    0 0 20px var(--primary),
+    0 0 40px var(--primary),
+    0 0 80px var(--primary);
+  margin-bottom: 20px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.game-subtitle {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.menu-button {
+  padding: 25px 80px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  font-weight: bold;
+  background: linear-gradient(145deg, var(--primary), #aa00aa);
+  border: none;
+  color: white;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 40px rgba(255, 0, 255, 0.4);
+  position: relative;
+  z-index: 1;
+}
+
+.menu-button:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 20px 60px rgba(255, 0, 255, 0.6);
+}
+
+.menu-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ===== 가짜 버튼들 ===== */
+.fake-button {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #666, #444);
+  border: none;
+  cursor: pointer;
+  opacity: 0.7;
+  animation: fakeButtonAppear 0.5s ease;
+}
+
+@keyframes fakeButtonAppear {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 0.7; }
+}
+
+.fake-button:hover {
+  opacity: 1;
+}
+
+/* ===== 리더보드 ===== */
+.leaderboard {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 300px;
+  background: var(--bg-card);
+  border-radius: 15px;
+  padding: 20px;
+  border: 1px solid rgba(255, 0, 255, 0.3);
+}
+
+.leaderboard-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: var(--accent);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.leaderboard-entry {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.leaderboard-rank {
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.leaderboard-name {
+  color: var(--text-primary);
+}
+
+.leaderboard-score {
+  color: var(--accent);
+}
+
+/* ===== 커서 숨김 ===== */
+.hide-cursor {
+  cursor: none !important;
+}
+
+.hide-cursor * {
+  cursor: none !important;
+}
+
+/* ===== 가이드바 글리치 ===== */
+.guide-glitch .timing-guide-bar {
+  animation: guideGlitch 0.2s infinite;
+}
+
+@keyframes guideGlitch {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-10px); filter: hue-rotate(90deg); }
+  50% { transform: translateX(10px); filter: hue-rotate(180deg); }
+  75% { transform: translateX(-5px); filter: hue-rotate(270deg); }
+  100% { transform: translateX(0); filter: hue-rotate(0deg); }
+}
+
+/* 가짜 가이드바 (엇박) */
+.guide-fake .timing-indicator {
+  animation: fakeIndicator 0.5s ease-in-out infinite;
+}
+
+@keyframes fakeIndicator {
+  0%, 100% { left: 50%; }
+  50% { left: 25%; }
+}
+
+/* ===== 매트릭스 효과 ===== */
+.matrix-effect {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 500;
+  overflow: hidden;
+}
+
+.matrix-column {
+  position: absolute;
+  top: -100%;
+  font-family: monospace;
+  font-size: 20px;
+  color: #00ff00;
+  writing-mode: vertical-lr;
+  animation: matrixFall linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes matrixFall {
+  from { top: -100%; }
+  to { top: 100%; }
+}
+
+/* ===== 블라인드 모드 ===== */
+.blind-mode {
+  animation: blindFade 10s ease-in forwards;
+}
+
+@keyframes blindFade {
+  from { filter: brightness(1); }
+  to { filter: brightness(0.1); }
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 768px) {
+  .game-title {
+    font-size: 32px;
+  }
+  
+  .beat-button {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .timing-guide-container {
+    width: 90%;
+  }
+  
+  .score-value {
+    font-size: 24px;
+  }
+  
+  .level-value {
+    font-size: 32px;
+  }
+}
